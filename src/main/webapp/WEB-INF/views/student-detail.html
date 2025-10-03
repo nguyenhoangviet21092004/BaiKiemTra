@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết sinh viên</title>
+</head>
+<body>
+<h2>Thông tin chi tiết sinh viên</h2>
+<p><strong>ID:</strong> <span th:text="${student.id}"></span></p>
+<p><strong>Tên:</strong> <span th:text="${student.name}"></span></p>
+<p><strong>Lý thuyết:</strong> <span th:text="${student.theory}"></span></p>
+<p><strong>Thực hành:</strong> <span th:text="${student.practice}"></span></p>
+<p><strong>Mô tả:</strong> <span th:text="${student.describes}"></span></p>
+<p><strong>Đánh giá:</strong> <span th:text="${student.evaluate}"></span></p>
+<p><strong>Lớp:</strong> <span th:text="${student.aClass.name}"></span></p>
+
+<a href="/students">Quay lại</a>
+<a th:href="@{/students/delete/{id}(id=${student.id})}"
+   onclick="return confirm('Bạn có chắc muốn xóa học viên này?')">Xóa học viên</a>
+</body>
+</html>

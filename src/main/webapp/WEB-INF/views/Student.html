@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sinh viên</title>
+</head>
+<body>
+<h2>Danh sách sinh viên</h2>
+<form>
+    <input type="text" placeholder="Nhập tên"/>
+    <button type="submit">Tìm kiếm</button>
+</form>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Lý thuyết</th>
+        <th>Thực hành</th>
+        <th>Mô tả</th>
+
+        <th>Đánh giá</th>
+        <th>Lớp</th>
+        <th>Chi tiết</th>
+    </tr>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.theory}"></td>
+        <td th:text="${student.practice}"></td>
+        <td th:text="${student.describes}"></td>
+        <td th:text="${student.evaluate}"></td>
+        <td th:text="${student.aClass.name}"></td>
+        <td><a th:href="@{/students/{id}(id=${student.id})}">Xem chi tiết</a> |
+            <a th:href="@{/students/delete/{id}(id=${student.id})}"
+               onclick="return confirm('bạn có chắc muốn xóa không')">Xóa</a> |
+            <a href="/students/new">Sửa thông tin</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="/students/new">Thêm học viên mới</a>
+            <br/>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
